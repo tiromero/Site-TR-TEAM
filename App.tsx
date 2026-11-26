@@ -10,7 +10,7 @@ import { LiveFeedbacks } from './components/LiveFeedbacks';
 import { GlowingEffect } from './components/ui/glowing-effect';
 import { LeadQuizModal } from './components/LeadQuizModal';
 import { CookieBanner } from './components/CookieBanner';
-import { trackMetaEvent } from './lib/metaPixel';
+import { trackMetaEvent, trackGaEvent } from './lib/metaPixel';
 import { 
   LayoutDashboard, 
   User, 
@@ -63,6 +63,7 @@ const App: React.FC = () => {
 
   const handleOpenQuiz = () => {
     trackMetaEvent('ViewContent', { content_name: 'Lista de Qualificacao TR TEAM' });
+    trackGaEvent('begin_qualification', { form_name: 'Lista de Qualificacao TR TEAM' });
     setIsQuizOpen(true);
   };
 

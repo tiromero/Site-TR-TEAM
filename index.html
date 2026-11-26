@@ -145,6 +145,24 @@ fbq('init', '1468302204658942');
 fbq('track', 'PageView');
 </script>
 <!-- End Meta Pixel Code -->
+<!-- Google tag (gtag.js) -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-LGGQ4YEF0Q"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  try {
+    if (localStorage.getItem('tr_cookie_consent') === 'declined') {
+      gtag('consent', 'default', {
+        ad_storage: 'denied',
+        ad_user_data: 'denied',
+        ad_personalization: 'denied',
+        analytics_storage: 'denied'
+      });
+    }
+  } catch (e) {}
+  gtag('js', new Date());
+  gtag('config', 'G-LGGQ4YEF0Q');
+</script>
 </head>
 <body>
     <noscript><img height="1" width="1" style="display:none"
