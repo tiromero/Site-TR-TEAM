@@ -62,6 +62,7 @@ interface QuizState {
   momento: string;
   fator_decisao: string;
   nome: string;
+  email: string;
   celular: string;
   instagram: string;
   lgpd_consent: boolean;
@@ -80,6 +81,7 @@ const INITIAL_STATE: QuizState = {
   momento: '',
   fator_decisao: '',
   nome: '',
+  email: '',
   celular: '',
   instagram: '',
   lgpd_consent: false,
@@ -300,8 +302,9 @@ export const LeadQuizModal: React.FC<LeadQuizModalProps> = ({
             ? (cleanPhone.length >= 6 && customDdi.replace(/\D/g, '').length >= 1)
             : cleanPhone.length >= 6);
       const validName = answers.nome.trim().length >= 3;
+      const validEmail = /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(answers.email.trim());
       const validInsta = answers.instagram.trim().length >= 2;
-      return validName && validPhone && validInsta && answers.lgpd_consent;
+      return validName && validEmail && validPhone && validInsta && answers.lgpd_consent;
     }
     return true;
   };
@@ -377,6 +380,7 @@ export const LeadQuizModal: React.FC<LeadQuizModalProps> = ({
       momento: answers.momento,
       fator_decisao: answers.fator_decisao,
       nome: answers.nome.trim(),
+      email: answers.email.trim().toLowerCase(),
       // O apóstrofo inicial ' força o Google Sheets e Excel a tratarem o telefone como texto puro, evitando o erro #ERROR! causado pelo sinal de +
       celular: `'${finalDdi} ${answers.celular.trim()}`,
       instagram: normalizeInstagram(answers.instagram),
@@ -685,6 +689,28 @@ export const LeadQuizModal: React.FC<LeadQuizModalProps> = ({
                     />
                   </div>
 
+                  {/* E-mail */}
+                  <div>
+                    <label htmlFor="lead-email" className="block text-xs font-black uppercase tracking-widest text-zinc-400 mb-2">
+                      Seu Melhor E-mail *
+                    </label>
+                    <input
+                      id="lead-email"
+                      type="email"
+                      autoComplete="email"
+                      required
+                      placeholder="Ex: joao@email.com"
+                      value={answers.email}
+                      onChange={(e) => setAnswers(prev => ({ ...prev, email: e.target.value }))}
+                      className="w-full bg-transparent text-white placeholder:text-zinc-600 px-2 py-3 text-base border-b-2 border-white/20 focus:border-purple-500 focus:outline-none transition-colors"
+                    />
+                    {answers.email.trim().length > 0 && !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(answers.email.trim()) && (
+                      <p className="text-[11px] text-amber-400/90 mt-1.5 font-medium">
+                        Digite um endereço de e-mail válido (ex: nome@dominio.com).
+                      </p>
+                    )}
+                  </div>
+
                   {/* Celular com DDD / DDI e Seletor Internacional de País */}
                   <div>
                     <label htmlFor="lead-phone" className="block text-xs font-black uppercase tracking-widest text-zinc-400 mb-2">
@@ -786,7 +812,7 @@ export const LeadQuizModal: React.FC<LeadQuizModalProps> = ({
                         {answers.lgpd_consent && <Check className="w-3.5 h-3.5 stroke-[3]" />}
                       </div>
                       <span className="text-xs text-zinc-400 leading-relaxed">
-                        Concordo em ser contatado e com o uso dos meus dados para fins de atendimento.
+                        Concordo em ser contatado e receber novidades, conteúdos e condições especiais da TR TEAM por WhatsApp e e-mail.
                       </span>
                     </label>
                   </div>

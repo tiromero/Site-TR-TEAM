@@ -66,6 +66,23 @@ const App: React.FC = () => {
   useEffect(() => {
     setIsVisible(true);
 
+    const currentUrl = window.location.origin + window.location.pathname;
+    let canonical = document.querySelector<HTMLLinkElement>('link[rel="canonical"]');
+    if (!canonical) {
+      canonical = document.createElement('link');
+      canonical.rel = 'canonical';
+      document.head.appendChild(canonical);
+    }
+    canonical.href = currentUrl;
+
+    let ogUrl = document.querySelector<HTMLMetaElement>('meta[property="og:url"]');
+    if (!ogUrl) {
+      ogUrl = document.createElement('meta');
+      ogUrl.setAttribute('property', 'og:url');
+      document.head.appendChild(ogUrl);
+    }
+    ogUrl.content = currentUrl;
+
     const handleScroll = () => {
       const sections = ['inicio', 'sobre', 'metodo', 'planos', 'faq', 'resultados'];
       let currentSection = sections[0];
@@ -455,13 +472,14 @@ const App: React.FC = () => {
             <div className="font-heading text-2xl font-black text-white">
               TR<span className="text-purple-600">TEAM</span>
             </div>
-            <div className="flex gap-8 text-zinc-500 font-bold text-[10px] uppercase tracking-[0.2em]">
-              <a href="#" onClick={(e) => { e.preventDefault(); navigateTo('inicio'); }} className="hover:text-white transition-colors">Início</a>
-              <a href="#" onClick={(e) => { e.preventDefault(); navigateTo('planos'); }} className="hover:text-white transition-colors">Qualificação & Espera</a>
-              <a href="#" onClick={(e) => { e.preventDefault(); navigateTo('faq'); }} className="hover:text-white transition-colors">Suporte</a>
+            <div className="flex flex-wrap justify-center gap-8 text-zinc-500 font-bold text-[10px] uppercase tracking-[0.2em]">
+              <a href="#inicio" onClick={(e) => { e.preventDefault(); navigateTo('inicio'); }} className="hover:text-white transition-colors">Início</a>
+              <a href="#planos" onClick={(e) => { e.preventDefault(); navigateTo('planos'); }} className="hover:text-white transition-colors">Qualificação & Espera</a>
+              <a href="#faq" onClick={(e) => { e.preventDefault(); navigateTo('faq'); }} className="hover:text-white transition-colors">Suporte</a>
+              <a href="https://www.instagram.com/tiromero/" target="_blank" rel="me noopener noreferrer" className="text-purple-400 hover:text-purple-300 transition-colors">@tiromero</a>
             </div>
             <div className="text-zinc-600 text-[10px] font-bold">
-              © 2024 TR TEAM. POWERED BY PERFORMANCE.
+              © {new Date().getFullYear()} TR TEAM. POWERED BY PERFORMANCE.
             </div>
           </div>
         </footer>
