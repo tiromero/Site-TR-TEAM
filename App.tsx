@@ -9,6 +9,8 @@ import { InteractiveInstaPost } from './components/ui/InteractiveInstaPost';
 import { LiveFeedbacks } from './components/LiveFeedbacks';
 import { GlowingEffect } from './components/ui/glowing-effect';
 import { LeadQuizModal } from './components/LeadQuizModal';
+import { CookieBanner } from './components/CookieBanner';
+import { trackMetaEvent } from './lib/metaPixel';
 import { 
   LayoutDashboard, 
   User, 
@@ -60,6 +62,7 @@ const App: React.FC = () => {
   const [isQuizOpen, setIsQuizOpen] = useState(false);
 
   const handleOpenQuiz = () => {
+    trackMetaEvent('ViewContent', { content_name: 'Lista de Qualificacao TR TEAM' });
     setIsQuizOpen(true);
   };
 
@@ -489,6 +492,7 @@ const App: React.FC = () => {
         isOpen={isQuizOpen}
         onClose={() => setIsQuizOpen(false)}
       />
+      <CookieBanner />
     </div>
   );
 };

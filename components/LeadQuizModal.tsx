@@ -16,6 +16,7 @@ import {
   UserCheck,
   ChevronDown
 } from 'lucide-react';
+import { trackMetaEvent } from '../lib/metaPixel';
 
 interface CountryOption {
   code: string;
@@ -412,6 +413,12 @@ export const LeadQuizModal: React.FC<LeadQuizModalProps> = ({
         // Se a URL do script ainda for o placeholder, simula tempo com sucesso
         await new Promise(res => setTimeout(res, 600));
       }
+
+      // Dispara evento oficial de conversão (Lead) no Meta Pixel
+      trackMetaEvent('Lead', {
+        content_name: 'Consultoria Online TR TEAM',
+        content_category: answers.objetivo || 'Consultoria Online'
+      });
 
       // Avança para tela de sucesso
       setStep(QUESTIONS.length + 2);
@@ -877,6 +884,7 @@ export const LeadQuizModal: React.FC<LeadQuizModalProps> = ({
                   href={`https://wa.me/5516991135472?text=${encodeURIComponent(`Olá! Acabei de me cadastrar na Lista de Qualificação da Consultoria TR TEAM no site (Nome: ${answers.nome}, Instagram: ${answers.instagram}, Objetivo: ${answers.objetivo}) e gostaria de verificar o andamento da minha solicitação.`)}`}
                   target="_blank"
                   rel="noopener noreferrer"
+                  onClick={() => trackMetaEvent('Contact', { content_name: 'WhatsApp pos-qualificacao' })}
                   className="w-full sm:w-auto px-8 py-5 bg-purple-600 hover:bg-purple-500 text-white font-black text-sm uppercase tracking-widest rounded-2xl shadow-[0_10px_35px_rgba(124,58,237,0.5)] transition-all flex items-center justify-center gap-3 border border-purple-400/30 active:scale-95 cursor-pointer"
                 >
                   <MessageCircle className="w-5 h-5" />
