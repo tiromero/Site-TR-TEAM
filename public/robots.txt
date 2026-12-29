@@ -1,2 +1,4 @@
 User-agent: *
 Allow: /
+
+Sitemap: https://site-tr-team.vercel.app/sitemap.xml
